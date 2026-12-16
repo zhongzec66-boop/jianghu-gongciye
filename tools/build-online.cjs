@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const REPO = 'zhongzec66-boop/jianghu-gongciye';
 const REF = 'main';
 const CDN = `https://cdn.jsdelivr.net/gh/${REPO}@${REF}/`;
-const GUILD_API = process.env.GUILD_API || '';
+const GUILD_API = process.env.GUILD_API || 'https://chunfeng.duckdns.org';
 
 // 先从源码目录重建 dist/index.html（在线版，手势模型外置），再生成两份产物：
 //   site.html  —— 完整页面，由 jsDelivr CDN 提供，速度快

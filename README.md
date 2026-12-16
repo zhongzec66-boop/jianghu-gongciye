@@ -48,7 +48,7 @@ https://purge.jsdelivr.net/gh/zhongzec66-boop/jianghu-gongciye@main
 https://zhongzec66-boop.github.io/jianghu-gongciye/?api=https://your-site.example.com
 ```
 
-页面会定时静默刷新成员照片；成员在网站版「我的江湖」里上传或更换头像后刷新星夜页即可看到，不需要重新部署。若要让直接打开 GitHub 星夜链接也自动联动，可在构建时设置默认网站地址后重新生成并发布：
+页面会定时静默刷新成员照片；成员在网站版「我的江湖」里上传或更换头像后刷新星夜页即可看到，不需要重新部署。当前仓库的默认联动网站已设为 `https://chunfeng.duckdns.org`，所以直接打开 GitHub 星夜链接也会读取该站点的成员照片。需要换站点时可在构建时覆盖默认网站地址后重新生成并发布：
 
 ```sh
 GUILD_API=https://your-site.example.com node tools/build-online.cjs
