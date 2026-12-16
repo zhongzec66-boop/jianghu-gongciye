@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030c1a"><meta name="referrer" content="no-referrer">
+<title>春风浅作序 · 江湖共此夜</title>
+<style>@@CSS@@</style></head><body>
+<canvas id="bg"></canvas><canvas id="gl"></canvas><canvas id="sky" aria-label="可拖动的粒子圣诞树，打开花名册可逐一查看成员"></canvas>
+<header>
+<button id="brand" title="修改帮会名" aria-label="修改帮会名"><i>序</i><b id="guild">春风浅作序</b></button>
+<div class="tools">
+<button id="music" aria-label="开启音乐" title="音乐">@@ico:music@@</button>
+<button id="book" aria-label="花名册">@@ico:book@@<span>花名册</span></button>
+<button id="cam" aria-label="手势控制">@@ico:hand@@<span>手势控制</span></button>
+</div></header>
+<div id="title" class="letters"><h1>江湖共此夜</h1><div>所有的江湖偶遇<br>都是宿命相逢</div><i>冬</i></div>
+<section id="end" aria-live="polite"><div>江湖路远，幸得诸位同行</div><p>愿来年落雪时，我们还在同一片江湖</p></section>
+<div id="tag" hidden></div><div role="status" id="notice" hidden></div>
+<div id="caption"></div>
+<aside id="viewfinder" hidden><video muted playsinline autoplay></video><span id="gestureText"></span></aside>
+<footer>
+<div id="hint"></div>
+<div class="stack">
+<nav id="modes" aria-label="切换粒子造型">
+<button data-mode="0">@@ico:tree@@<span>圣诞树</span></button>
+<button data-mode="1">@@ico:orbit@@<span>星河</span></button>
+<button data-mode="2">@@ico:heart@@<span>比心</span></button>
+<button data-mode="3">@@ico:fire@@<span>祝福</span></button>
+</nav>
+<button id="film">@@ico:play@@<span>自动展映</span></button>
+</div>
+<div id="utility"><button id="hold" aria-label="暂停动画" title="暂停动画">@@ico:pause@@</button><button id="clean" aria-label="隐藏界面" title="隐藏界面">@@ico:clean@@</button></div>
+</footer>
+<dialog id="roster" aria-label="花名册"><button class="close" aria-label="关闭">×</button><h2>帮会花名册</h2><p class="sub" id="count"></p>
+<input id="query" type="search" placeholder="搜索昵称、序号或职业" aria-label="搜索昵称、序号或职业">
+<div id="entries"></div><div class="rowline"><button id="rename">修改帮名</button><button id="export">保存新版网页</button></div>
+</dialog>
+<dialog id="detail" aria-label="成员卡"><button class="close" aria-label="关闭">×</button><button id="edit" aria-label="编辑成员">@@ico:edit@@</button><div id="serial"></div><div id="profile"></div><div id="nickname"></div><p id="facts"></p>
+<div class="rule">✦</div><p class="poem">愿来年落雪时<br>我们还在同一片江湖</p>
+<nav><button id="prev">上一位</button><button id="back" class="gold">返回</button><button id="next">下一位</button></nav></dialog>
+<dialog id="gesture" aria-label="手势说明"><button class="close" aria-label="关闭">×</button><h2>隔空点亮星光</h2>
+<p class="sub">请正对摄像头，让整只手入镜。保持动作片刻即可切换。</p>
+<dl><dt>握拳</dt><dd>收起名片，聚成圣诞树</dd><dt>五指张开</dt><dd>散开星河，找到你的伙伴</dd><dt>食指指向</dt><dd>移动光圈，拇指与食指捏合选人</dd><dt>双手比心</dt><dd>两手食指相接、拇指相接，聚成爱心</dd><dt>单手比耶</dt><dd>点亮帮会名和烟花</dd></dl>
+<div class="sub" id="privacy">允许摄像头后，画面仅在设备内识别。不会录制或上传。再点手势按钮即可关闭。</div><nav><button id="enable" class="gold">开启摄像头</button></nav></dialog>
+<dialog id="editor"><button class="close" aria-label="关闭">×</button><h2 id="editTitle"></h2>
+<form id="editForm"><label><span id="nameLabel">昵称</span><input id="editName" maxlength="16" required autocomplete="off"></label>
+<div id="moreFields"><label>头像<input type="file" id="upload" accept="image/*"></label>
+<div class="rowline"><label>职业<input id="job" maxlength="8"></label><label>入帮天数<input id="days" type="number" min="0" max="9999"></label></div></div>
+<p class="sub" id="editNote">修改只保存在此浏览器。花名册里的「保存新版网页」可把修改带到其他设备。</p><nav><button class="gold" type="submit">保存修改</button></nav></form></dialog>
+<audio id="tune" loop preload="none" src="@@MUSIC@@"></audio>
+<script id="data" type="application/json">@@MEMBERS@@</script>
+<script id="bundle" type="application/json">@@MODEL@@</script>
+<script>@@THREE@@</script>
+<script>@@APP@@</script>
+<!-- @@NOTICES@@ -->
+</body></html>

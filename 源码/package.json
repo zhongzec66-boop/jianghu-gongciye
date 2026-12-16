@@ -1,0 +1,11 @@
+{
+  "name": "winter-river",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "video": "node export-video.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
