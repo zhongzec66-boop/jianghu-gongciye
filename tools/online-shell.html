@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030c1a">
+<meta name="referrer" content="no-referrer">
+<title>春风浅作序 · 江湖共此夜</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#030c1a;color:#ffefd1;font-family:'PingFang SC','Microsoft Yahei',sans-serif}
+#boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-size:15px;letter-spacing:.14em;color:#ffdf9e}
+#boot small{display:block;color:#8fa8b8;font-size:12px;letter-spacing:.08em;line-height:1.9}
+#ring{width:42px;height:42px;border-radius:50%;border:2px solid #ffdf9e33;border-top-color:#ffdf9e;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="boot"><div id="ring"></div><div id="bootText">正在点亮星光，请稍候…</div><small id="bootNote">首次打开约需加载 1 MB 页面内容</small></div>
+<script>
+(async () => {
+  const text = document.getElementById('bootText');
+  const note = document.getElementById('bootNote');
+  const ring = document.getElementById('ring');
+  const cdn = '__CDN_BASE__site.html?v=__VERSION__';
+  const local = 'site.html';
+  const load = async (url, ms) => {
+    const c = new AbortController();
+    const timer = setTimeout(() => c.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: c.signal });
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      return await r.text();
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  try {
+    let html;
+    try {
+      html = await load(cdn, 15000);
+    } catch (e) {
+      note.textContent = 'CDN 线路较慢，正在切换备用线路，请再稍候…';
+      html = await load(local, 180000);
+    }
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {
+    ring.style.display = 'none';
+    text.textContent = '加载失败，请检查网络后刷新重试';
+    note.textContent = '如果多次失败，请稍后再打开或联系分享链接的人。';
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

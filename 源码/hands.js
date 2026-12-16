@@ -56,9 +56,10 @@ function locate(file){
   let buf=atob(bundleCache[file]),bytes=new Uint8Array(buf.length);
   for(let i=0;i<buf.length;i++)bytes[i]=buf.charCodeAt(i);
   const mime=file.endsWith('.wasm')?'application/wasm':file.endsWith('.js')?'application/javascript':'application/octet-stream';
-  blobs[file]=URL.createObjectURL(new Blob([bytes],{type:mime}));return blobs[file]
- }
- return location.protocol==='file:'?'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+file:new URL('hands/'+file,location.href).href
+   blobs[file]=URL.createObjectURL(new Blob([bytes],{type:mime}));return blobs[file]
+  }
+  if(window.__HANDS_BASE__)return new URL(file,window.__HANDS_BASE__).href;
+  return location.protocol==='file:'?'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+file:new URL('hands/'+file,location.href).href
 }
 async function startCamera(){
  guide.close();if(!gpu&&!cnv(1).getContext('webgl')){notify('当前浏览器未启用图形加速，无法识别手势。请使用触屏、鼠标或切换到支持 WebGL 的浏览器。',5300);return}if(!navigator.mediaDevices?.getUserMedia){notify('当前环境不支持摄像头，请使用 HTTPS 或本机 localhost 打开。仍可点按头像。',6400);return}
@@ -67,7 +68,7 @@ async function startCamera(){
   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
   if(me!==token){s.getTracks().forEach(t=>t.stop());return}
   stream=s;s.getVideoTracks()[0].onended=()=>{if(me===token)stopCamera('摄像头已断开')};video.srcObject=s;await video.play();if(me!==token)return;
-  notify('正在加载手势模型…',0);deadline=setTimeout(()=>{if(me===token)stopCamera('手势模型加载超时，摄像头已关闭。可以继续用鼠标或触屏。')},35000);
+  notify('正在加载手势模型…',0);deadline=setTimeout(()=>{if(me===token)stopCamera('手势模型加载超时，摄像头已关闭。可以继续用鼠标或触屏。')},window.__HANDS_TIMEOUT__||35000);
   if(!window.Hands)await new Promise((ok,no)=>{let script=document.createElement('script');script.src=locate('hands.js');script.crossOrigin='anonymous';script.onload=ok;script.onerror=no;document.head.append(script)});
   if(me!==token)return;
   const hands=new window.Hands({locateFile:locate});model=hands;
