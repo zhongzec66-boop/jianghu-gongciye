@@ -38,6 +38,24 @@ https://purge.jsdelivr.net/gh/zhongzec66-boop/jianghu-gongciye@main/site.html
 
 `tools/online-shell.html` 是引导页模板，CDN 地址写死在 `tools/build-online.cjs` 顶部；如果仓库改名或改用自己的域名，请同步修改。
 
+## 与「春风浅作序」网站版联动
+
+星夜树可以从搭好的网站读取已审核成员上传的头像，按昵称（含 `alias`）对应到原有 78 个位置上，只更新照片，不新增位置。配合的 Flask 网站版需要提供只读跨域访问的 `GET /state`（成员数组含 `nick`、`pic`）和 `GET /pic/<name>`。
+
+从网站导航的「星夜」入口打开时，会带上 `?api=网站地址`，例如：
+
+```text
+https://zhongzec66-boop.github.io/jianghu-gongciye/?api=https://your-site.example.com
+```
+
+页面会定时静默刷新成员照片；成员在网站版「我的江湖」里上传或更换头像后刷新星夜页即可看到，不需要重新部署。若要让直接打开 GitHub 星夜链接也自动联动，可在构建时设置默认网站地址后重新生成并发布：
+
+```sh
+GUILD_API=https://your-site.example.com node tools/build-online.cjs
+```
+
+PowerShell 对应写法为 `$env:GUILD_API='https://your-site.example.com'; node tools/build-online.cjs`。更新后记得按上一节的方法清一次 jsDelivr 缓存。
+
 ## 致谢与许可
 
 作品改编了 Grand Luxury Tree 的部分散开运动、黄金角布局与手势计算，使用 Three.js、MediaPipe Hands 和马善政毛笔楷书。原项目来源：https://github.com/Timo8848/gesture-Christmas_tree-3d_with_photo

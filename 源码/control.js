@@ -149,7 +149,20 @@ async function exportPage(){
  for(let k of ['#entries','#tag','#profile','#nickname','#notice','#guild','#gestureText'])query(k).replaceChildren();
  for(let k of ['#tag','#notice','#viewfinder'])query(k).hidden=true;
  query('#cam').classList.remove('active');query('#cam span').textContent='手势控制';query('#film').innerHTML=icons.play+'<span>自动展映</span>';query('#film').classList.remove('active');
- query('body').className='';query('#data').textContent=JSON.stringify({...all,key:Date.now().toString(36)}).replace(/</g,'\\u003c');
+  query('body').className='';
+  let rows=all.rows;
+  if(guildApi&&rows.some(r=>r.pic&&r.pic.startsWith(guildApi+'/pic/'))){
+   rows=await Promise.all(rows.map(async r=>{
+    if(!r.pic||!r.pic.startsWith(guildApi+'/pic/'))return r;
+    try{
+     const res=await fetch(r.pic);if(!res.ok)throw 0;
+     const blob=await res.blob(),fr=new FileReader();
+     const data=await new Promise((resolve,reject)=>{fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(blob)});
+     return {...r,pic:data};
+    }catch{return r}
+   }));
+  }
+  query('#data').textContent=JSON.stringify({...all,rows,key:Date.now().toString(36)}).replace(/</g,'\\u003c');
  doc.querySelectorAll('script[src]').forEach(el=>el.remove());
  if(query('#bundle').textContent.trim()==='{}'){
    const keys=@@ASSET_NAMES@@, store={};

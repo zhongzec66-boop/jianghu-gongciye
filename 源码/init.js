@@ -6,8 +6,35 @@ let all=initial;try{let saved=JSON.parse(localStorage.getItem(cacheName));if(sav
 // Keep edits to individual members when importing the original cached roster.
 if (all !== initial && all.key === 'winter02' && all.guild === '春风\u524d作序') all.guild=initial.guild;
 let rosterData=all.rows;
-const pic=src=>{const im=new Image();im.onload=()=>{dirty=true};im.src=src;return im},make=p=>({...p,a:p.pic?pic(p.pic):null,n:p.label?pic(p.label):null,blank:!p.name});
+const pic=src=>{const im=new Image();if(/^https?:/i.test(src))im.crossOrigin='anonymous';im.onload=()=>{dirty=true};im.src=src;return im},make=p=>({...p,a:p.pic?pic(p.pic):null,n:p.label?pic(p.label):null,blank:!p.name});
 let people=rosterData.map(make),ordered=people.slice();
+const guildApi=(()=>{try{const v=new URLSearchParams(location.search).get('api')||window.__GUILD_API__||'';if(!v)return '';const u=new URL(v,location.href);return /^https?:$/.test(u.protocol)?u.href.replace(/\/+$/,''):''}catch{return ''}})();
+let guildBusy=false,guildListTimer=0;
+async function syncGuild(){
+ if(!guildApi||guildBusy)return;
+ guildBusy=true;
+ try{
+  const r=await fetch(guildApi+'/state',{cache:'no-store'});
+  if(!r.ok)return;
+  const state=await r.json();
+  for(const m of state.members||[]){
+   if(!m?.pic)continue;
+   const nick=String(m.nick||'').trim();if(!nick)continue;
+   const idx=rosterData.findIndex(p=>p.name===nick||p.alias===nick);
+   if(idx<0)continue;
+   const url=guildApi+'/pic/'+encodeURIComponent(m.pic)+'?s=256';
+   if(people[idx].serverPic===url)continue;
+   const im=new Image();if(/^https?:/i.test(url))im.crossOrigin='anonymous';
+   im.onload=()=>{
+    people[idx].serverPic=url;people[idx].a=im;rosterData[idx].pic=url;dirty=true;
+    if(roster.open){clearTimeout(guildListTimer);guildListTimer=setTimeout(list,180)}
+    if(chosen===people[idx]&&detail.open)select(people[idx]);
+   };
+   im.src=url;
+  }
+ }catch{}finally{guildBusy=false}
+}
+if(guildApi){syncGuild();setInterval(syncGuild,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncGuild()})}
 const pad=x=>String(x).padStart(2,'0'),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pi=Math.PI,tau=pi*2;
 let seed=517708;const rand=()=> (seed=seed*16807%2147483647)/2147483647;
 const cnv=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};

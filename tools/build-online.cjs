@@ -9,6 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const REPO = 'zhongzec66-boop/jianghu-gongciye';
 const REF = 'main';
 const CDN = `https://cdn.jsdelivr.net/gh/${REPO}@${REF}/`;
+const GUILD_API = process.env.GUILD_API || '';
 
 // 先从源码目录重建 dist/index.html（在线版，手势模型外置），再生成两份产物：
 //   site.html  —— 完整页面，由 jsDelivr CDN 提供，速度快
@@ -17,7 +18,7 @@ execFileSync(process.execPath, [path.join(ROOT, '源码', 'rebuild.cjs')], { std
 
 const dist = path.join(ROOT, '源码', 'dist', 'index.html');
 let html = fs.readFileSync(dist, 'utf8');
-const config = `<script>window.__HANDS_BASE__=${JSON.stringify(CDN + 'hands/')};window.__HANDS_TIMEOUT__=180000;</script>`;
+const config = `<script>window.__HANDS_BASE__=${JSON.stringify(CDN + 'hands/')};window.__HANDS_TIMEOUT__=180000;window.__GUILD_API__=${JSON.stringify(GUILD_API)};</script>`;
 if (!html.includes('<head>')) throw new Error('index.html 缺少 <head>');
 html = html.replace('<head>', `<head>${config}`);
 fs.writeFileSync(path.join(ROOT, 'site.html'), html);
