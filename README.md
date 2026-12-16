@@ -30,7 +30,13 @@ node rebuild.cjs
 node tools/build-online.cjs
 ```
 
-脚本会重新生成 `site.html`（完整页面）和 `index.html`（引导页），并把页面版本号写入引导页以避开旧缓存。提交并推送后，GitHub Pages 会自动发布。如果 CDN 仍在返回旧版，可用浏览器打开下面这个地址清一次 jsDelivr 的 `@main` 分支缓存（返回 finished 即成功；只清单个文件有时不会更新分支解析）：
+脚本会重新生成 `site.html`（完整页面）和 `index.html`（引导页），并把页面版本号写入引导页。提交并推送后，GitHub Pages 会自动发布。jsDelivr 的 `@main` 分支解析可能短时间返回旧版，建议让引导页引用**站点提交的完整 SHA**：先推送新的 `site.html`，再用该次提交的 SHA 重新生成 `index.html` 并再次提交推送。
+
+```sh
+SITE_REF=<site.html 所在提交的完整 SHA> node tools/build-online.cjs
+```
+
+如果只是临时排查旧缓存，可用浏览器打开下面这个地址清一次 jsDelivr 的 `@main` 分支缓存（返回 finished 即成功；只清单个文件有时不会更新分支解析）：
 
 ```text
 https://purge.jsdelivr.net/gh/zhongzec66-boop/jianghu-gongciye@main

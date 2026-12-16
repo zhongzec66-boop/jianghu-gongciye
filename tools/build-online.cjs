@@ -9,6 +9,8 @@ const ROOT = path.resolve(__dirname, '..');
 const REPO = 'zhongzec66-boop/jianghu-gongciye';
 const REF = 'main';
 const CDN = `https://cdn.jsdelivr.net/gh/${REPO}@${REF}/`;
+const SITE_REF = process.env.SITE_REF || REF;
+const SITE_CDN = `https://cdn.jsdelivr.net/gh/${REPO}@${SITE_REF}/`;
 const GUILD_API = process.env.GUILD_API || 'https://chunfeng.duckdns.org';
 
 // 先从源码目录重建 dist/index.html（在线版，手势模型外置），再生成两份产物：
@@ -25,7 +27,7 @@ fs.writeFileSync(path.join(ROOT, 'site.html'), html);
 
 const version = crypto.createHash('sha256').update(html).digest('hex').slice(0, 12);
 const shell = fs.readFileSync(path.join(__dirname, 'online-shell.html'), 'utf8')
-  .replace('__CDN_BASE__', CDN)
+  .replace('__SITE_CDN__', SITE_CDN)
   .replace('__VERSION__', version);
 fs.writeFileSync(path.join(ROOT, 'index.html'), shell);
 
